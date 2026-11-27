@@ -8,7 +8,7 @@ Connect your Baby Daybook journal to Home Assistant. Each child you can access, 
 
 ## Install with HACS
 
-Requires Home Assistant Core **2026.10.4 or later**.
+Requires Home Assistant Core **2025.8.0 or later**.
 
 1. Open the repository using the HACS button below. To add it manually, open **HACS → ⋮ → Custom repositories**, paste `https://github.com/TrueMemer/baby-daybook-ha`, and select **Integration**.
 2. Open **Baby Daybook** in HACS and select **Download**. Restart Home Assistant.
@@ -50,7 +50,7 @@ In **Developer tools → Actions**, select the child in the **Baby** field. In Y
 
 ## Develop and test
 
-Run these commands from the repository root with Python 3.14.
+Run these commands from the repository root with Python 3.13 or 3.14.
 
 ```sh
 python -m pip install -r requirements-test.txt

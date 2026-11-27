@@ -3,15 +3,14 @@
 from datetime import timedelta
 from urllib.parse import urlencode
 
-import probatio
 import pytest
 from aiohttp import web
 from homeassistant import data_entry_flow
 from homeassistant.config_entries import SOURCE_USER, ConfigEntryState
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE
-from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import service as service_helper
+from homeassistant.helpers.data_entry_flow import FlowManagerIndexView
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
@@ -272,9 +271,8 @@ async def test_google_setup_paginates_and_filters(hass, firebase):
         flow, {"next_step_id": "google"}
     )
     assert result["type"] == data_entry_flow.FlowResultType.FORM
-    [field] = probatio.to_field_list(
-        result["data_schema"], custom_serializer=cv.custom_serializer
-    )
+    form = FlowManagerIndexView(hass.config_entries.flow)._prepare_result_json(result)
+    [field] = form["data_schema"]
     assert field["selector"]["text"]["type"] == "password"
     assert result["description_placeholders"]["url"].startswith(
         "https://accounts.google.com/"
@@ -427,9 +425,10 @@ async def test_options_reload_and_expired_session_offer_reauth(hass, firebase):
     result = await hass.config_entries.options.async_init(entry.entry_id)
     assert result["type"] == data_entry_flow.FlowResultType.FORM
     assert result["step_id"] == "init"
-    [interval, side] = probatio.to_field_list(
-        result["data_schema"], custom_serializer=cv.custom_serializer
+    form = FlowManagerIndexView(hass.config_entries.options)._prepare_result_json(
+        result
     )
+    [interval, side] = form["data_schema"]
     assert interval["selector"]["number"]["min"] == 60
     assert side["selector"]["select"]["options"] == ["left", "right"]
     result = await hass.config_entries.options.async_configure(

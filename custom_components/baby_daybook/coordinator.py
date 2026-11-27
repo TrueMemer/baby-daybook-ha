@@ -197,7 +197,7 @@ class DaybookCoordinator(DataUpdateCoordinator[dict[str, BabyState]]):
             rows = await self.api.activity_changes(baby, cache.checked_at - OVERLAP)
         if rows is None:
             full_at = checked
-            rows = await self.api.list(f"{baby.path}/dailyActions")
+            rows = await self.api.list_documents(f"{baby.path}/dailyActions")
             activities = {}
         else:
             full_at = cache.full_at
@@ -213,7 +213,7 @@ class DaybookCoordinator(DataUpdateCoordinator[dict[str, BabyState]]):
 
     async def _growth(self, baby: Baby) -> dict[str, float]:
         try:
-            docs = await self.api.list(f"{baby.path}/growth")
+            docs = await self.api.list_documents(f"{baby.path}/growth")
         except ApiError as err:
             if err.status == 403:
                 return {}
@@ -252,7 +252,8 @@ class DaybookCoordinator(DataUpdateCoordinator[dict[str, BabyState]]):
         """Return IDs and fields required to call actions for custom types."""
         baby = self._baby(uid)
         types, groups = await gather(
-            self.api.list(f"{baby.path}/daTypes"), self.api.list(f"{baby.path}/groups")
+            self.api.list_documents(f"{baby.path}/daTypes"),
+            self.api.list_documents(f"{baby.path}/groups"),
         )
         by_type = {}
         for group in groups:

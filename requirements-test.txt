@@ -1,1 +1,4 @@
-pytest-homeassistant-custom-component==0.13.375
+pytest-homeassistant-custom-component==0.13.269; python_version == "3.13"
+# The aiodns version bundled with Home Assistant 2025.8 uses pycares 4 types.
+pycares<5; python_version == "3.13"
+pytest-homeassistant-custom-component==0.13.375; python_version == "3.14"

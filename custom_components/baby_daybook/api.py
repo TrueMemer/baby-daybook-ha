@@ -113,7 +113,7 @@ class DaybookApi:
                 return None
             raise
 
-    async def list(self, path: str) -> list[Document]:
+    async def list_documents(self, path: str) -> list[Document]:
         """Read every page in a collection, including synchronization tombstones."""
         params = {"pageSize": str(PAGE_SIZE)}
         seen_tokens = set()
@@ -140,7 +140,8 @@ class DaybookApi:
         await self.auth.access_token()
         base = f"userData/{self.auth.user_id}"
         owned, shared = await gather(
-            self.list(f"{base}/createdBabies"), self.list(f"{base}/acceptedInvites")
+            self.list_documents(f"{base}/createdBabies"),
+            self.list_documents(f"{base}/acceptedInvites"),
         )
         ids = set()
         for membership in (*owned, *shared):
