@@ -1,0 +1,95 @@
+log_activity:
+  fields:
+    baby: &baby
+      required: true
+      selector:
+        device:
+          filter:
+            - integration: baby_daybook
+    activity_type:
+      required: true
+      selector:
+        text:
+    start: &date_time
+      selector:
+        datetime:
+    notes: &notes
+      selector:
+        text:
+          multiline: true
+    group_id: &group
+      selector:
+        text:
+    volume_ml: &volume
+      selector:
+        number:
+          min: 0.01
+          max: 5000
+          step: any
+          unit_of_measurement: mL
+          mode: box
+    amount:
+      selector:
+        number:
+          min: 0
+          step: any
+          mode: box
+    amount_unit:
+      selector:
+        text:
+    reaction:
+      selector:
+        select:
+          options: [liked, neutral, disliked]
+          translation_key: reaction
+    side: &side
+      selector:
+        select:
+          options: [left, right, both]
+          translation_key: side
+    temperature_c:
+      selector:
+        number:
+          min: -100
+          max: 100
+          step: any
+          unit_of_measurement: "°C"
+          mode: box
+    wet: &boolean
+      selector:
+        boolean:
+    dirty: *boolean
+    hair_wash: *boolean
+log_bottle:
+  fields:
+    baby: *baby
+    start: *date_time
+    notes: *notes
+    group_id: *group
+    volume_ml:
+      <<: *volume
+      required: true
+log_diaper:
+  fields:
+    baby: *baby
+    start: *date_time
+    notes: *notes
+    wet: *boolean
+    dirty: *boolean
+timer:
+  fields:
+    baby: *baby
+    operation:
+      required: true
+      selector:
+        select:
+          options: [start, stop, pause, resume, switch_side]
+          translation_key: timer_operation
+    activity_type:
+      default: sleeping
+      selector:
+        text:
+    side: *side
+get_activity_types:
+  fields:
+    baby: *baby

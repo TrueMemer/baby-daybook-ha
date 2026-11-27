@@ -1,0 +1,395 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Вход в Baby Daybook",
+        "menu_options": {
+          "google": "Войти через Google",
+          "email": "Почта и пароль Baby Daybook",
+          "token": "Импорт токена Firebase"
+        }
+      },
+      "reauth": {
+        "title": "Повторный вход в Baby Daybook",
+        "menu_options": {
+          "google": "Войти через Google",
+          "email": "Почта и пароль Baby Daybook",
+          "token": "Импорт токена Firebase"
+        }
+      },
+      "google": {
+        "title": "Войти через Google",
+        "description": "[Открой Google в браузере]({url}) и войди в тот же аккаунт, что и в Baby Daybook. После возврата на baby-daybook-app.firebaseapp.com скопируй полный адрес из строки браузера и вставь его ниже. Страница возврата может выглядеть пустой.",
+        "data": {
+          "callback_url": "Полный URL возврата"
+        }
+      },
+      "email": {
+        "title": "Почта и пароль Baby Daybook",
+        "description": "Введи почту и пароль, которые уже привязаны к аккаунту Baby Daybook.",
+        "data": {
+          "email": "Почта",
+          "password": "Пароль Baby Daybook"
+        }
+      },
+      "token": {
+        "title": "Импорт токена Firebase",
+        "description": "Вставь Firebase refresh token из активной сессии Baby Daybook.",
+        "data": {
+          "refresh_token": "Firebase refresh token"
+        }
+      }
+    },
+    "error": {
+      "invalid_callback": "URL не совпал с этой попыткой входа. Открой новую ссылку ниже.",
+      "google_auth_failed": "Не удалось завершить вход. Открой новую ссылку и выбери свой аккаунт Baby Daybook.",
+      "cannot_connect": "Не удалось связаться с Baby Daybook. Попробуй ещё раз.",
+      "invalid_auth": "Baby Daybook не принял данные для входа."
+    },
+    "abort": {
+      "already_configured": "Этот аккаунт уже настроен.",
+      "wrong_account": "Для повторного входа выбери тот же аккаунт Baby Daybook.",
+      "no_babies": "Вход прошёл, но в этом аккаунте нет доступных профилей Baby Daybook.",
+      "google_unavailable": "Не удалось начать вход через Google. Открой настройку интеграции заново."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Настройки Baby Daybook",
+        "data": {
+          "poll_interval": "Интервал обновления",
+          "feeding_side": "Сторона кормления"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_activity": {
+        "name": "Последняя запись"
+      },
+      "last_feed": {
+        "name": "Последнее кормление"
+      },
+      "last_bottle": {
+        "name": "Последняя бутылочка"
+      },
+      "last_breastfeeding": {
+        "name": "Последнее кормление грудью"
+      },
+      "last_diaper": {
+        "name": "Последняя смена подгузника"
+      },
+      "last_sleep_start": {
+        "name": "Начало последнего сна"
+      },
+      "last_pump": {
+        "name": "Последнее сцеживание"
+      },
+      "last_sleep_end": {
+        "name": "Конец последнего сна"
+      },
+      "last_sleep_duration": {
+        "name": "Длительность последнего сна"
+      },
+      "last_bottle_volume": {
+        "name": "Объём последней бутылочки"
+      },
+      "last_temperature": {
+        "name": "Последняя температура"
+      },
+      "today_feeds": {
+        "name": "Кормления за сегодня"
+      },
+      "today_diapers": {
+        "name": "Подгузники за сегодня"
+      },
+      "today_bottle_volume": {
+        "name": "Объём бутылочек за сегодня"
+      },
+      "today_pump_volume": {
+        "name": "Объём сцеживания за сегодня"
+      },
+      "today_sleep_seconds": {
+        "name": "Сон за сегодня"
+      },
+      "weight": {
+        "name": "Вес"
+      },
+      "height": {
+        "name": "Рост"
+      },
+      "head_size": {
+        "name": "Окружность головы"
+      }
+    },
+    "switch": {
+      "sleeping": {
+        "name": "Таймер сна",
+        "state_attributes": {
+          "timer_state": {
+            "name": "Состояние таймера",
+            "state": {
+              "idle": "Выключен",
+              "running": "Идёт",
+              "paused": "На паузе"
+            }
+          }
+        }
+      },
+      "breastfeeding": {
+        "name": "Таймер кормления грудью",
+        "state_attributes": {
+          "timer_state": {
+            "name": "Состояние таймера",
+            "state": {
+              "idle": "Выключен",
+              "running": "Идёт",
+              "paused": "На паузе"
+            }
+          },
+          "side": {
+            "name": "Сторона кормления",
+            "state": {
+              "left": "Левая",
+              "right": "Правая",
+              "both": "Обе"
+            }
+          }
+        }
+      }
+    },
+    "button": {
+      "diaper_wet": {
+        "name": "Записать мокрый подгузник"
+      },
+      "diaper_dirty": {
+        "name": "Записать грязный подгузник"
+      },
+      "diaper_wet_and_dirty": {
+        "name": "Записать мокрый и грязный подгузник"
+      }
+    }
+  },
+  "services": {
+    "log_activity": {
+      "name": "Добавить запись",
+      "description": "Добавить разовое событие в журнал Baby Daybook.",
+      "fields": {
+        "baby": {
+          "name": "Ребёнок",
+          "description": "Профиль Baby Daybook."
+        },
+        "activity_type": {
+          "name": "Тип записи",
+          "description": "Идентификатор типа, например sleeping, breastfeeding или bath. Полный список вернёт действие «Получить типы записей»."
+        },
+        "start": {
+          "name": "Время",
+          "description": "Местное время Home Assistant. Если пусто, используется текущее время."
+        },
+        "notes": {
+          "name": "Заметка",
+          "description": "Комментарий к записи."
+        },
+        "group_id": {
+          "name": "Идентификатор группы",
+          "description": "Идентификаторы групп возвращает действие «Получить типы записей»."
+        },
+        "volume_ml": {
+          "name": "Объём",
+          "description": "В миллилитрах."
+        },
+        "amount": {
+          "name": "Количество",
+          "description": "Укажи вместе с единицей измерения."
+        },
+        "amount_unit": {
+          "name": "Единица измерения",
+          "description": "Так единица будет показана в журнале Baby Daybook."
+        },
+        "reaction": {
+          "name": "Реакция",
+          "description": "Реакция на событие."
+        },
+        "side": {
+          "name": "Сторона",
+          "description": "Для таймера кормления грудью или записи о сцеживании."
+        },
+        "temperature_c": {
+          "name": "Температура",
+          "description": "В градусах Цельсия."
+        },
+        "wet": {
+          "name": "Мокрый",
+          "description": "Отметить подгузник как мокрый."
+        },
+        "dirty": {
+          "name": "Грязный",
+          "description": "Отметить подгузник как грязный."
+        },
+        "hair_wash": {
+          "name": "Помыли голову",
+          "description": "Отметить мытьё головы при купании."
+        }
+      }
+    },
+    "log_bottle": {
+      "name": "Записать бутылочку",
+      "description": "Записать кормление из бутылочки с указанным объёмом.",
+      "fields": {
+        "baby": {
+          "name": "Ребёнок",
+          "description": "Профиль Baby Daybook."
+        },
+        "start": {
+          "name": "Время",
+          "description": "Местное время Home Assistant. Если пусто, используется текущее время."
+        },
+        "notes": {
+          "name": "Заметка",
+          "description": "Комментарий к записи."
+        },
+        "group_id": {
+          "name": "Идентификатор группы",
+          "description": "Идентификаторы групп возвращает действие «Получить типы записей»."
+        },
+        "volume_ml": {
+          "name": "Объём",
+          "description": "В миллилитрах."
+        }
+      }
+    },
+    "log_diaper": {
+      "name": "Записать подгузник",
+      "description": "Записать смену подгузника и указать, был ли он мокрым и грязным.",
+      "fields": {
+        "baby": {
+          "name": "Ребёнок",
+          "description": "Профиль Baby Daybook."
+        },
+        "start": {
+          "name": "Время",
+          "description": "Местное время Home Assistant. Если пусто, используется текущее время."
+        },
+        "notes": {
+          "name": "Заметка",
+          "description": "Комментарий к записи."
+        },
+        "wet": {
+          "name": "Мокрый",
+          "description": "Отметить подгузник как мокрый."
+        },
+        "dirty": {
+          "name": "Грязный",
+          "description": "Отметить подгузник как грязный."
+        }
+      }
+    },
+    "timer": {
+      "name": "Управлять таймером",
+      "description": "Запустить, остановить, поставить на паузу, возобновить таймер или сменить сторону.",
+      "fields": {
+        "baby": {
+          "name": "Ребёнок",
+          "description": "Профиль Baby Daybook."
+        },
+        "operation": {
+          "name": "Операция",
+          "description": "Что сделать с таймером."
+        },
+        "activity_type": {
+          "name": "Тип записи",
+          "description": "Идентификатор типа, например sleeping, breastfeeding или bath. Полный список вернёт действие «Получить типы записей»."
+        },
+        "side": {
+          "name": "Сторона",
+          "description": "Для таймера кормления грудью или записи о сцеживании."
+        }
+      }
+    },
+    "get_activity_types": {
+      "name": "Получить типы записей",
+      "description": "Вернуть типы записей и идентификаторы групп для выбранного профиля.",
+      "fields": {
+        "baby": {
+          "name": "Ребёнок",
+          "description": "Профиль Baby Daybook."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "baby_unavailable": {
+      "message": "Этот профиль Baby Daybook сейчас недоступен."
+    },
+    "type_uses_timer": {
+      "message": "Для этого типа нужен таймер. Используй действие «Управлять таймером»."
+    },
+    "invalid_fields": {
+      "message": "Выбранный тип записи не поддерживает эти поля."
+    },
+    "invalid_time": {
+      "message": "Время записи выходит за допустимый диапазон."
+    },
+    "invalid_side": {
+      "message": "Выбери допустимую сторону для этой операции."
+    },
+    "unknown_type": {
+      "message": "В этом профиле нет такого типа записи."
+    },
+    "invalid_group": {
+      "message": "Группа не относится к выбранному типу записи."
+    },
+    "type_has_no_timer": {
+      "message": "У этого типа записи нет таймера."
+    },
+    "no_active_timer": {
+      "message": "Для этого типа нет активного таймера."
+    },
+    "timer_changed": {
+      "message": "Таймер изменился в Baby Daybook. Обнови данные и повтори."
+    },
+    "session_expired": {
+      "message": "Сессия Baby Daybook истекла. Повтори вход в интеграции."
+    },
+    "permission_denied": {
+      "message": "Baby Daybook не разрешил выполнить операцию."
+    },
+    "cloud_error": {
+      "message": "Baby Daybook не подтвердил операцию. Перед повтором проверь журнал."
+    }
+  },
+  "selector": {
+    "feeding_side": {
+      "options": {
+        "left": "Левая",
+        "right": "Правая"
+      }
+    },
+    "side": {
+      "options": {
+        "left": "Левая",
+        "right": "Правая",
+        "both": "Обе"
+      }
+    },
+    "reaction": {
+      "options": {
+        "liked": "Понравилось",
+        "neutral": "Нейтрально",
+        "disliked": "Не понравилось"
+      }
+    },
+    "timer_operation": {
+      "options": {
+        "start": "Запустить",
+        "stop": "Остановить",
+        "pause": "Пауза",
+        "resume": "Возобновить",
+        "switch_side": "Сменить сторону"
+      }
+    }
+  }
+}

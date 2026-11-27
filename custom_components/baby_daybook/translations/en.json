@@ -1,0 +1,395 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to Baby Daybook",
+        "menu_options": {
+          "google": "Sign in with Google",
+          "email": "Baby Daybook email and password",
+          "token": "Import Firebase refresh token"
+        }
+      },
+      "reauth": {
+        "title": "Reconnect your Baby Daybook account",
+        "menu_options": {
+          "google": "Sign in with Google",
+          "email": "Baby Daybook email and password",
+          "token": "Import Firebase refresh token"
+        }
+      },
+      "google": {
+        "title": "Sign in with Google",
+        "description": "[Open Google in a browser]({url}) and sign in with the account you use in Baby Daybook. When Google takes you back to baby-daybook-app.firebaseapp.com, copy the full URL from the address bar into the field below. The callback page can appear blank.",
+        "data": {
+          "callback_url": "Full callback URL"
+        }
+      },
+      "email": {
+        "title": "Baby Daybook email and password",
+        "description": "Enter the email and password already linked to your Baby Daybook account.",
+        "data": {
+          "email": "Email",
+          "password": "Baby Daybook password"
+        }
+      },
+      "token": {
+        "title": "Import Firebase refresh token",
+        "description": "Paste a Firebase refresh token from an authenticated Baby Daybook session.",
+        "data": {
+          "refresh_token": "Firebase refresh token"
+        }
+      }
+    },
+    "error": {
+      "invalid_callback": "This callback does not match the current Google login attempt. Use the new link below.",
+      "google_auth_failed": "Google sign-in could not be completed. Use the new link below and select your existing Baby Daybook account.",
+      "cannot_connect": "Could not connect to Baby Daybook. Try again.",
+      "invalid_auth": "Baby Daybook rejected the credentials."
+    },
+    "abort": {
+      "already_configured": "This Baby Daybook account is already configured.",
+      "wrong_account": "Sign in as the same Baby Daybook account to reconnect.",
+      "no_babies": "Signed in successfully, but the account has no readable Baby Daybook profiles.",
+      "google_unavailable": "Could not start Google sign-in. Open the integration again to retry."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Baby Daybook options",
+        "data": {
+          "poll_interval": "Refresh interval",
+          "feeding_side": "Breastfeeding side"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_activity": {
+        "name": "Last activity"
+      },
+      "last_feed": {
+        "name": "Last feed"
+      },
+      "last_bottle": {
+        "name": "Last bottle"
+      },
+      "last_breastfeeding": {
+        "name": "Last breastfeeding"
+      },
+      "last_diaper": {
+        "name": "Last diaper change"
+      },
+      "last_sleep_start": {
+        "name": "Last sleep start"
+      },
+      "last_pump": {
+        "name": "Last pumping"
+      },
+      "last_sleep_end": {
+        "name": "Last sleep end"
+      },
+      "last_sleep_duration": {
+        "name": "Last sleep duration"
+      },
+      "last_bottle_volume": {
+        "name": "Last bottle volume"
+      },
+      "last_temperature": {
+        "name": "Last temperature"
+      },
+      "today_feeds": {
+        "name": "Feeds today"
+      },
+      "today_diapers": {
+        "name": "Diaper changes today"
+      },
+      "today_bottle_volume": {
+        "name": "Bottle volume today"
+      },
+      "today_pump_volume": {
+        "name": "Pumped volume today"
+      },
+      "today_sleep_seconds": {
+        "name": "Sleep today"
+      },
+      "weight": {
+        "name": "Weight"
+      },
+      "height": {
+        "name": "Height"
+      },
+      "head_size": {
+        "name": "Head circumference"
+      }
+    },
+    "switch": {
+      "sleeping": {
+        "name": "Sleep timer",
+        "state_attributes": {
+          "timer_state": {
+            "name": "Timer status",
+            "state": {
+              "idle": "Idle",
+              "running": "Running",
+              "paused": "Paused"
+            }
+          }
+        }
+      },
+      "breastfeeding": {
+        "name": "Breastfeeding timer",
+        "state_attributes": {
+          "timer_state": {
+            "name": "Timer status",
+            "state": {
+              "idle": "Idle",
+              "running": "Running",
+              "paused": "Paused"
+            }
+          },
+          "side": {
+            "name": "Breastfeeding side",
+            "state": {
+              "left": "Left",
+              "right": "Right",
+              "both": "Both"
+            }
+          }
+        }
+      }
+    },
+    "button": {
+      "diaper_wet": {
+        "name": "Log wet diaper"
+      },
+      "diaper_dirty": {
+        "name": "Log dirty diaper"
+      },
+      "diaper_wet_and_dirty": {
+        "name": "Log wet and dirty diaper"
+      }
+    }
+  },
+  "services": {
+    "log_activity": {
+      "name": "Log activity",
+      "description": "Add a point-in-time event to the Baby Daybook journal.",
+      "fields": {
+        "baby": {
+          "name": "Baby",
+          "description": "The Baby Daybook profile to use."
+        },
+        "activity_type": {
+          "name": "Activity type ID",
+          "description": "Use a Baby Daybook type ID such as sleeping, breastfeeding, or bath. Get activity types returns the full list."
+        },
+        "start": {
+          "name": "Time",
+          "description": "Use the Home Assistant local time. Leave empty for now."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Optional note for the journal."
+        },
+        "group_id": {
+          "name": "Group ID",
+          "description": "Use Get activity types to find group IDs."
+        },
+        "volume_ml": {
+          "name": "Volume",
+          "description": "Milliliters."
+        },
+        "amount": {
+          "name": "Amount",
+          "description": "Use with an amount unit."
+        },
+        "amount_unit": {
+          "name": "Amount unit",
+          "description": "The unit to display in the Baby Daybook journal."
+        },
+        "reaction": {
+          "name": "Reaction",
+          "description": "Reaction to this activity."
+        },
+        "side": {
+          "name": "Side",
+          "description": "Use with a breastfeeding timer or a pumping activity."
+        },
+        "temperature_c": {
+          "name": "Temperature",
+          "description": "Degrees Celsius."
+        },
+        "wet": {
+          "name": "Wet",
+          "description": "Mark the diaper as wet."
+        },
+        "dirty": {
+          "name": "Dirty",
+          "description": "Mark the diaper as dirty."
+        },
+        "hair_wash": {
+          "name": "Hair washed",
+          "description": "Record a hair wash for a bath."
+        }
+      }
+    },
+    "log_bottle": {
+      "name": "Log bottle",
+      "description": "Add a bottle feeding with the given volume.",
+      "fields": {
+        "baby": {
+          "name": "Baby",
+          "description": "The Baby Daybook profile to use."
+        },
+        "start": {
+          "name": "Time",
+          "description": "Use the Home Assistant local time. Leave empty for now."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Optional note for the journal."
+        },
+        "group_id": {
+          "name": "Group ID",
+          "description": "Use Get activity types to find group IDs."
+        },
+        "volume_ml": {
+          "name": "Volume",
+          "description": "Milliliters."
+        }
+      }
+    },
+    "log_diaper": {
+      "name": "Log diaper",
+      "description": "Add a diaper change and set its wet and dirty flags.",
+      "fields": {
+        "baby": {
+          "name": "Baby",
+          "description": "The Baby Daybook profile to use."
+        },
+        "start": {
+          "name": "Time",
+          "description": "Use the Home Assistant local time. Leave empty for now."
+        },
+        "notes": {
+          "name": "Notes",
+          "description": "Optional note for the journal."
+        },
+        "wet": {
+          "name": "Wet",
+          "description": "Mark the diaper as wet."
+        },
+        "dirty": {
+          "name": "Dirty",
+          "description": "Mark the diaper as dirty."
+        }
+      }
+    },
+    "timer": {
+      "name": "Control timer",
+      "description": "Start, stop, pause, resume, or change the side of an activity timer.",
+      "fields": {
+        "baby": {
+          "name": "Baby",
+          "description": "The Baby Daybook profile to use."
+        },
+        "operation": {
+          "name": "Operation",
+          "description": "Select how to change the timer."
+        },
+        "activity_type": {
+          "name": "Activity type ID",
+          "description": "Use a Baby Daybook type ID such as sleeping, breastfeeding, or bath. Get activity types returns the full list."
+        },
+        "side": {
+          "name": "Side",
+          "description": "Use with a breastfeeding timer or a pumping activity."
+        }
+      }
+    },
+    "get_activity_types": {
+      "name": "Get activity types",
+      "description": "Return the baby's activity types and their group IDs.",
+      "fields": {
+        "baby": {
+          "name": "Baby",
+          "description": "The Baby Daybook profile to use."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "baby_unavailable": {
+      "message": "This Baby Daybook profile is unavailable."
+    },
+    "type_uses_timer": {
+      "message": "This activity uses a timer. Use Control timer to start it."
+    },
+    "invalid_fields": {
+      "message": "These fields are not valid for the selected activity."
+    },
+    "invalid_time": {
+      "message": "The activity time is outside the supported range."
+    },
+    "invalid_side": {
+      "message": "Select a valid side for this timer operation."
+    },
+    "unknown_type": {
+      "message": "This activity type does not exist in the selected profile."
+    },
+    "invalid_group": {
+      "message": "This group does not belong to the selected activity type."
+    },
+    "type_has_no_timer": {
+      "message": "This activity type has no timer."
+    },
+    "no_active_timer": {
+      "message": "There is no active timer for this activity."
+    },
+    "timer_changed": {
+      "message": "The timer changed in Baby Daybook. Refresh and retry."
+    },
+    "session_expired": {
+      "message": "The Baby Daybook session expired. Reconnect the integration."
+    },
+    "permission_denied": {
+      "message": "Baby Daybook denied access to this operation."
+    },
+    "cloud_error": {
+      "message": "Baby Daybook did not confirm the operation. Check the journal before retrying."
+    }
+  },
+  "selector": {
+    "feeding_side": {
+      "options": {
+        "left": "Left",
+        "right": "Right"
+      }
+    },
+    "side": {
+      "options": {
+        "left": "Left",
+        "right": "Right",
+        "both": "Both"
+      }
+    },
+    "reaction": {
+      "options": {
+        "liked": "Liked",
+        "neutral": "Neutral",
+        "disliked": "Disliked"
+      }
+    },
+    "timer_operation": {
+      "options": {
+        "start": "Start",
+        "stop": "Stop",
+        "pause": "Pause",
+        "resume": "Resume",
+        "switch_side": "Switch side"
+      }
+    }
+  }
+}

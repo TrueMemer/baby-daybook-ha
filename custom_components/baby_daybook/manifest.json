@@ -1,0 +1,14 @@
+{
+  "domain": "baby_daybook",
+  "name": "Baby Daybook",
+  "codeowners": [
+    "@TrueMemer"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/TrueMemer/baby-daybook-ha",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/TrueMemer/baby-daybook-ha/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
